@@ -9,3 +9,13 @@ module "network" {
   restricted_subnet_cidr = var.restricted_subnet_cidr
   nat_name               = var.nat_name 
 }
+
+module "bastion" {
+  source                 = "../../modules/bastion"
+  project_id             = var.project_id
+  zone                   = "${var.region}-b"
+  bastion_name           = var.bastion_name
+  network_self_link      = module.network.network_self_link
+  mgmt_subnet_self_link  = module.network.mgmt_subnet_self_link
+
+}

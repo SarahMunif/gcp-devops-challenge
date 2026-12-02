@@ -43,3 +43,8 @@ variable "restricted_subnet_cidr" {
   type        = string
 }
 
+variable "bastion_name" {
+  description = "Name of bastion vm"
+  type        = string
+}
+
