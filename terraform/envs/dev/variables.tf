@@ -1,14 +1,45 @@
 variable "project_id" {
-  description = "GCP project ID"
+  description = "GCP project ID."
   type        = string
 }
 
 variable "region" {
-  description = "Default region"
+  description = "Default region."
   type        = string
 }
 
 variable "zone" {
-  description = "Default zone"
+  description = "Default zone."
   type        = string
 }
+
+variable "network_name" {
+  description = "Name of the custom VPC."
+  type        = string
+}
+
+variable "nat_name" {
+  description = "Name of the nat."
+  type        = string
+}
+
+variable "mgmt_subnet_name" {
+  description = "Name of the management subnet."
+  type        = string
+}
+
+variable "restricted_subnet_name" {
+  description = "Name of the restricted subnet."
+  type        = string
+}
+
+variable "mgmt_subnet_cidr" {
+  description = "CIDR of the management subnet."
+  type        = string
+}
+
+variable "restricted_subnet_cidr" {
+  description = "CIDR of the restricted subnet."
+  type        = string
+}
+

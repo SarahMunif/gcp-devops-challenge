@@ -1,0 +1,10 @@
+project_id = "sarah-alotaibi-playground1"
+region     = "europe-west1"
+zone       = "europe-west1-b"
+
+network_name           = "main-vpc"
+mgmt_subnet_name       = "mgmt"
+restricted_subnet_name = "restricted"
+mgmt_subnet_cidr       = "10.10.1.0/24"
+restricted_subnet_cidr = "10.10.2.0/24"
+nat_name               = "main-vpc-nat"
