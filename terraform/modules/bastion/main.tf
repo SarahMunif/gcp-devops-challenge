@@ -17,4 +17,12 @@ module "bastion" {
   service_account = {
     auto_create = true
   }
+  iap_tunnel_iam = {
+  "roles/iap.tunnelResourceAccessor" = [
+    "user:${var.user_email}"
+  ]
+  }
+
 }
+
+

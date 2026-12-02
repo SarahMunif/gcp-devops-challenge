@@ -19,3 +19,7 @@ variable "mgmt_subnet_self_link" {
   description = "Self link of the management subnet."
   type        = string
 }
+variable "user_email" {
+  description = "Email of the user allowed to SSH into the bastion via IAP."
+  type        = string
+}

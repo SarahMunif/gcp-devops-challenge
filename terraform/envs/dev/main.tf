@@ -17,5 +17,6 @@ module "bastion" {
   bastion_name           = var.bastion_name
   network_self_link      = module.network.network_self_link
   mgmt_subnet_self_link  = module.network.mgmt_subnet_self_link
+  user_email             = var.user_email
 
 }
