@@ -52,3 +52,6 @@ variable "user_email" {
   description = "Email of the user allowed to SSH into the bastion via IAP."
   type        = string
 }
+variable "redis_name" {
+  type = string
+}

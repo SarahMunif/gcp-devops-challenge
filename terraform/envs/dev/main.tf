@@ -20,3 +20,12 @@ module "bastion" {
   user_email             = var.user_email
 
 }
+
+module "redis" {
+  source            = "../../modules/redis"
+  project_id        = var.project_id
+  region            = var.region
+  redis_name        = var.redis_name
+  network_self_link = module.network.network_self_link
+
+}
