@@ -72,3 +72,7 @@ variable "lb_name" {
   description = "load balancer ip"
   type        = string
 }
+variable "alert_email" {
+  description = "load balancer ip"
+  type        = string
+}

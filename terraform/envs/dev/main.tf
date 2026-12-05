@@ -43,3 +43,9 @@ module "app" {
   redis_port                  = module.redis.port
   lb_name = var.lb_name
 }
+module "monitoring" {
+  source      = "../../modules/monitoring"
+  project_id  = var.project_id
+  lb_ip       = module.app.lb_ip
+  alert_email = var.alert_email
+}
