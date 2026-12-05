@@ -41,4 +41,5 @@ module "app" {
   restricted_subnet_self_link = module.network.restricted_subnet_self_link
   redis_host                  = module.redis.host
   redis_port                  = module.redis.port
+  lb_name = var.lb_name
 }

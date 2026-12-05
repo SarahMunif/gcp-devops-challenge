@@ -38,3 +38,6 @@ variable "redis_port" {
   description = "Memorystore Redis port."
   type        = number
 }
+variable "lb_name" {
+  type = string
+}

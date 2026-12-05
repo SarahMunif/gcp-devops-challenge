@@ -65,3 +65,16 @@ module "app-mig" {
     max_unavailable = { fixed = 0 }
   }
 }
+module "alb" {
+  source     = "github.com/GoogleCloudPlatform/cloud-foundation-fabric//modules/net-lb-app-ext?ref=v60.0.0"
+  project_id = var.project_id
+  name       = var.lb_name
+
+  backend_service_configs = {
+    default = {
+      backends = [
+        { group = module.app-mig.group_manager.instance_group }
+      ]
+    }
+  }
+}

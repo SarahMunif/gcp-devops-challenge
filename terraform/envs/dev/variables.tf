@@ -67,3 +67,8 @@ variable "app_port" {
   description = "Port the application listens on."
   type        = number
 }
+
+variable "lb_name" {
+  description = "load balancer ip"
+  type        = string
+}
