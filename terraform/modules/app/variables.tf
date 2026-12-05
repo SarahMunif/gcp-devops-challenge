@@ -6,7 +6,7 @@ variable "project_id" {
 
 variable "app_port" {
   description = "app port"
-  type        = string
+  type        = number
 }
 
 variable "zone" {

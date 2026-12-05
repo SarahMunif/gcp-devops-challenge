@@ -38,5 +38,5 @@ variable "restricted_subnet_cidr" {
 
 variable "app_port" {
   description = "app port."
-  type        = string
+  type        = number
 }

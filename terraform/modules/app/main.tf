@@ -65,11 +65,22 @@ module "app-mig" {
     max_unavailable = { fixed = 0 }
   }
 }
+module "lb-address" {
+  source     = "github.com/GoogleCloudPlatform/cloud-foundation-fabric//modules/net-address?ref=v60.0.0"
+  project_id = var.project_id
+  global_addresses = {
+    "${var.lb_name}-ip" = {}
+  }
+}
 module "alb" {
   source     = "github.com/GoogleCloudPlatform/cloud-foundation-fabric//modules/net-lb-app-ext?ref=v60.0.0"
   project_id = var.project_id
   name       = var.lb_name
-
+  forwarding_rules_config = {
+    "" = {
+      address = module.lb-address.global_addresses["${var.lb_name}-ip"].address
+    }
+  }
   backend_service_configs = {
     default = {
       backends = [

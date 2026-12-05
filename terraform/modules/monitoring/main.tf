@@ -25,6 +25,9 @@ resource "google_monitoring_uptime_check_config" "app" {
       host       = var.lb_ip
     }
   }
+    lifecycle {
+    create_before_destroy = true
+  }
 }
 
 resource "google_monitoring_alert_policy" "app_down" {

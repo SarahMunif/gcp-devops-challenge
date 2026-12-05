@@ -49,3 +49,9 @@ module "monitoring" {
   lb_ip       = module.app.lb_ip
   alert_email = var.alert_email
 }
+module "iam" {
+  source         = "../../modules/iam"
+  project_id     = var.project_id
+  reviewer_email = var.reviewer_email
+  app_sa_iam_email = module.app.app_sa_iam_email
+}
